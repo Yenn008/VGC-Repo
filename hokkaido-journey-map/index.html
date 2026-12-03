@@ -37,8 +37,11 @@
       <div id="ring"></div>
       <audio id="voice" src="assets/audio/voice.m4a" data-start="0" data-duration="37.77" data-track-index="4" data-volume="1"></audio>
 
+      <audio id="sfx-whoosh-a" src="assets/audio/whoosh-a.wav" data-start="0.35" data-duration="1.0" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sfx-whoosh-b" src="assets/audio/whoosh-b.wav" data-start="2.5" data-duration="1.0" data-track-index="5" data-volume="0.45"></audio>
+
       <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
-           data-start="0" data-duration="2.95" data-track-index="2" data-track-kind="graphics"
+           data-start="0" data-duration="3.6" data-track-index="2" data-track-kind="graphics"
            data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:7"></div>
 
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
@@ -50,12 +53,13 @@
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
       // iris: full-frame presenter closes into the round avatar, revealing the journey map beneath
+      // hook: slow punch-in on the presenter while the hook text plays
+      tl.fromTo("#vwrap", { scale: 1 }, { scale: 1.07, duration: 2.9, ease: "power1.inOut" }, 0);
       // phase 1: the iris closes on the face (the frame edges never move)
       tl.fromTo("#vwrap", { clipPath: "circle(1800px at 560px 780px)" },
         { clipPath: "circle(330px at 560px 780px)", duration: 0.5, ease: "power2.inOut" }, 2.9);
       // phase 2: the circle flies to the bottom-right and settles as the avatar
-      tl.fromTo("#vwrap", { x: 0, y: 0, scale: 1 },
-        { x: 210, y: 345, scale: 0.4, duration: 0.7, ease: "power3.inOut" }, 3.4);
+      tl.to("#vwrap", { x: 210, y: 345, scale: 0.4, duration: 0.7, ease: "power3.inOut" }, 3.4);
       tl.to("#vwrap", { clipPath: "circle(287px at 560px 780px)", duration: 0.7, ease: "power3.inOut" }, 3.4);
       tl.fromTo("#ring", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 3.85);
       // explain mode (7.3s - 30.45s): the round avatar steps aside for the full cut-out presenter, then comes back

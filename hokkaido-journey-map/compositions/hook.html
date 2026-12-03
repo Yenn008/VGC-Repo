@@ -1,29 +1,73 @@
 <template>
   <style>
-    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; }
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; overflow: hidden; }
+    #hook-vig { position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 52% 42%, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%); }
     #hook-scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 640px;
       background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,0) 100%); }
     #hook-wrap { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; }
-    #hook-l1 { position: absolute; left: 0; top: 306px; width: 1080px; text-align: center;
+    #hook-l1 { position: absolute; left: 0; top: 306px; width: 1080px; text-align: center; white-space: nowrap;
       font: 900 96px/1 "Montserrat", sans-serif; color: #fff; letter-spacing: 2px;
       text-shadow: 0 6px 24px rgba(0,0,0,.55); }
+    .hl { display: inline-block; }
     #hook-l2 { position: absolute; left: 0; top: 420px; width: 1080px; text-align: center; }
-    #hook-pill { display: inline-block; padding: 8px 26px 10px; border-radius: 16px; background: #E52530;
-      font: 800 62px/1.1 "Montserrat", sans-serif; color: #fff; letter-spacing: 1px;
+    #hook-pill { position: relative; display: inline-block; padding: 8px 26px 10px; border-radius: 16px; background: #E52530;
+      font: 800 62px/1.1 "Montserrat", sans-serif; color: #fff; letter-spacing: 1px; overflow: hidden;
       box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+    #hook-sam { display: inline-block; }
+    #hook-shine { position: absolute; left: -120px; top: -10px; width: 90px; height: 120px;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0));
+      transform: skewX(-20deg); }
+    #hook-trail { position: absolute; left: 0; top: 214px; width: 0; height: 6px;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,.95) 0 18px, rgba(255,255,255,0) 18px 36px); }
+    #hook-plane { position: absolute; left: -90px; top: 178px; width: 90px; height: 78px; }
+    #hook-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    #hook-ring { position: absolute; left: 310px; top: 530px; width: 500px; height: 500px; border-radius: 50%;
+      border: 8px solid #fff; opacity: 0; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-vig"></div>
     <div id="hook-wrap">
       <div id="hook-scrim"></div>
-      <div id="hook-l1">HOKKAIDO…</div>
-      <div id="hook-l2"><span id="hook-pill">BILA NAK SAMPAI?</span></div>
+      <div id="hook-l1"></div>
+      <div id="hook-l2"><span id="hook-pill"><span>BILA NAK </span><span id="hook-sam">SAMPAI?</span><span id="hook-shine"></span></span></div>
+      <div id="hook-trail"></div>
+      <svg id="hook-plane" viewBox="0 0 90 78" aria-hidden="true">
+        <path d="M4 36 L86 4 L58 74 L40 48 Z" fill="#fff" stroke="#E52530" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M40 48 L86 4" stroke="#E52530" stroke-width="4" fill="none"/>
+      </svg>
     </div>
+    <div id="hook-ring"></div>
+    <div id="hook-flash"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    // both lines are already on screen at frame 0 (it is the thumbnail); they only leave
+    // headline split into letters (all visible at frame 0 = the thumbnail)
+    const l1 = document.getElementById("hook-l1");
+    l1.innerHTML = Array.from("HOKKAIDO…").map(c => '<span class="hl">' + c + '</span>').join("");
+    const letters = l1.querySelectorAll(".hl");
+    // letters ripple once (no pop-in: the line is already readable)
+    tl.fromTo(letters, { y: 0, scale: 1 }, { y: -20, scale: 1.12, duration: 0.2, ease: "power2.out", stagger: 0.05 }, 0.35);
+    tl.to(letters, { y: 0, scale: 1, duration: 0.3, ease: "power2.inOut", stagger: 0.05 }, 0.55);
+    // paper plane crosses above the title, leaving a dashed trail
+    tl.fromTo("#hook-plane", { x: 0, y: 14, rotation: -4 }, { x: 1250, y: -10, rotation: 6, duration: 1.0, ease: "power1.inOut" }, 0.3);
+    tl.fromTo("#hook-trail", { width: 0, opacity: 1 }, { width: 1180, duration: 1.0, ease: "power1.inOut" }, 0.3);
+    tl.to("#hook-trail", { opacity: 0, duration: 0.3, ease: "power2.in" }, 1.45);
+    // the question: shine sweeps the pill, then SAMPAI? wiggles
+    tl.fromTo("#hook-shine", { x: 0 }, { x: 760, duration: 0.55, ease: "power2.inOut" }, 1.2);
+    tl.fromTo("#hook-sam", { rotation: 0 }, { rotation: -5, duration: 0.09, ease: "power1.inOut" }, 1.8);
+    tl.to("#hook-sam", { rotation: 5, duration: 0.18, ease: "power1.inOut" }, 1.89);
+    tl.to("#hook-sam", { rotation: -3, duration: 0.15, ease: "power1.inOut" }, 2.07);
+    tl.to("#hook-sam", { rotation: 0, duration: 0.15, ease: "power1.out" }, 2.22);
+    // exit before the iris
     tl.fromTo("#hook-wrap", { opacity: 1, y: 0, filter: "blur(0px)" },
       { opacity: 0, y: -36, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 2.55);
+    // vignette holds the face area, then lets go
+    tl.fromTo("#hook-vig", { opacity: 1 }, { opacity: 0, duration: 0.35, ease: "power2.out" }, 2.8);
+    // iris moment: white flash and an expanding ring centred on the face
+    tl.fromTo("#hook-flash", { opacity: 0 }, { opacity: 0.55, duration: 0.06, ease: "none" }, 2.88);
+    tl.to("#hook-flash", { opacity: 0, duration: 0.34, ease: "power2.out" }, 2.94);
+    tl.fromTo("#hook-ring", { opacity: 0.9, scale: 0.2 }, { opacity: 0, scale: 3, duration: 0.7, ease: "power2.out" }, 2.9);
     window.__timelines["hook"] = tl;
   </script>
 </template>
