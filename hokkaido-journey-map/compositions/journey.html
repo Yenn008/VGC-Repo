@@ -31,16 +31,25 @@
     .chip .ic svg { width: 46px; height: 46px; }
     .chip b { display: block; font: 800 34px/1.1 "Montserrat", sans-serif; letter-spacing: .5px; }
     .chip i { display: block; font: 600 28px/1.2 "Montserrat", sans-serif; font-style: normal; opacity: .95; }
-    .card { position: absolute; width: 360px; background: #fff; border-radius: 26px; overflow: hidden; opacity: 0;
+    .card { position: absolute; width: 600px; background: #fff; border-radius: 26px; overflow: hidden; opacity: 0;
       box-shadow: 0 20px 44px rgba(0,0,0,.4); border: 6px solid #fff; }
-    .card img, .card .art { display: block; width: 348px; height: 204px; object-fit: cover; }
-    .card .art svg { display: block; }
+    .card img, .card .art { display: block; width: 588px; height: 240px; object-fit: cover; }
+    .card .art { display: flex; justify-content: center; align-items: center; }
+    .card .art svg { display: block; height: 240px; width: auto; }
     .cl { padding: 12px 14px 14px; background: #fff; }
-    .cl b { display: block; font: 800 28px/1.15 "Montserrat", sans-serif; color: #141414; }
+    .cl b { display: block; font: 800 32px/1.15 "Montserrat", sans-serif; color: #141414; }
     .cl i { display: block; font: 700 28px/1.2 "Montserrat", sans-serif; font-style: normal; color: #B3202F; }
-    #stmt { position: absolute; left: 0; width: 1080px; top: 700px; text-align: center; opacity: 0; }
-    #stmt div { font: 900 92px/1.12 "Montserrat", sans-serif; color: #141414; }
-    #stmt span { display: inline-block; margin-top: 8px; padding: 6px 28px 10px; border-radius: 18px; background: #E52530; color: #fff; }
+    #stmt { position: absolute; left: 156px; width: 768px; top: 768px; padding: 26px 20px 30px; text-align: center; opacity: 0;
+      background: #fff; border-radius: 30px; box-shadow: 0 20px 44px rgba(0,0,0,.4); }
+    #stmt div { font: 900 72px/1.12 "Montserrat", sans-serif; color: #141414; }
+    #stmt span { display: inline-block; margin-top: 8px; padding: 4px 24px 8px; border-radius: 16px; background: #E52530; color: #fff; }
+    #pcut { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 560px 780px; opacity: 0;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 1300px, transparent 1540px);
+      mask-image: linear-gradient(to bottom, #000 0, #000 1300px, transparent 1540px); }
+    #cut-roll { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: contain; }
+    #mini { position: absolute; left: 684px; top: 292px; width: 196px; height: 196px; border-radius: 30px; overflow: hidden;
+      border: 6px solid #fff; box-shadow: 0 14px 30px rgba(0,0,0,.35); opacity: 0; transform-origin: 100% 0; }
+    #mini svg { display: block; width: 184px; height: 184px; }
     .sn { position: absolute; border-radius: 50%; background: #fff; border: 3px solid #8CC3EE; opacity: 0; box-shadow: 0 3px 8px rgba(47,127,208,.35); }
     .pt { position: absolute; width: 22px; height: 14px; border-radius: 50% 50% 50% 0; opacity: 0; }
     #endcard { position: absolute; inset: 0; background: #fff; clip-path: circle(0px at 770px 1125px); }
@@ -55,7 +64,7 @@
         <path d="M-619.3 1671.6L-619.3 -871.7M-209.3 1671.6L-209.3 -871.7M200.7 1671.6L200.7 -871.7M610.7 1671.6L610.7 -871.7M1020.7 1671.6L1020.7 -871.7M1430.7 1671.6L1430.7 -871.7M1840.7 1671.6L1840.7 -871.7M2250.7 1671.6L2250.7 -871.7M-619.3 1780.4L2332.7 1780.4M-619.3 1232.9L2332.7 1232.9M-619.3 676.8L2332.7 676.8M-619.3 111.6L2332.7 111.6M-619.3 -463.3L2332.7 -463.3M-619.3 -1048.3L2332.7 -1048.3" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
         <use href="#land" transform="translate(9 12)" fill="#7FA0B3" opacity=".5"/>
         <use href="#land" fill="#FFFCF4" stroke="#C9BA9A" stroke-width="4" stroke-linejoin="round"/>
-        <g fill="none" stroke="#E52530" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+        <g id="routes" fill="none" stroke="#E52530" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
           <path id="rt-otaru" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" d="M346 642 Q 262 604 201.1 569.7"/>
           <path id="rt-nobo" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" d="M346 642 Q 476 836 270.8 978.8"/>
           <path id="rt-furano" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" d="M346 642 Q 560 484 767.7 484.6"/>
@@ -66,10 +75,38 @@
       <div id="plane"><svg viewBox="0 0 76 64"><polygon points="0,0 76,32 0,64 16,32" fill="#E52530"/><polygon points="16,32 76,32 0,64" fill="#B3202F"/></svg></div>
     </div>
 
+    <div id="pcut"><video id="cut-roll" class="clip" src="assets/video/presenter-cutout.webm" muted playsinline
+      data-start="4.1" data-duration="23.8" data-track-index="0"></video></div>
+    <div id="mini" data-layout-allow-overflow><svg viewBox="100 290 780 780" width="184" height="184">
+      <rect x="100" y="290" width="780" height="780" fill="#BCD6E4"/>
+      <use href="#land" fill="#FFFCF4" stroke="#C9BA9A" stroke-width="7" stroke-linejoin="round"/>
+      <g fill="none" stroke="#E52530" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M346 642 Q 262 604 201.1 569.7"/><path d="M346 642 Q 476 836 270.8 978.8"/><path d="M346 642 Q 560 484 767.7 484.6"/><path d="M767.7 484.6 L787 441.7 L803 345"/></g>
+      <circle id="m-sapporo" cx="346" cy="642" r="22" fill="#141414" stroke="#fff" stroke-width="9"/><circle id="m-otaru" cx="201.1" cy="569.7" r="18" fill="#141414" stroke="#fff" stroke-width="8"/><circle id="m-nobo" cx="270.8" cy="978.8" r="18" fill="#141414" stroke="#fff" stroke-width="8"/><circle id="m-furano" cx="767.7" cy="484.6" r="18" fill="#141414" stroke="#fff" stroke-width="8"/><circle id="m-tomita" cx="787" cy="441.7" r="13" fill="#141414" stroke="#fff" stroke-width="7"/><circle id="m-biei" cx="803" cy="345" r="13" fill="#141414" stroke="#fff" stroke-width="7"/>
+    </svg></div>
+
     <div id="ui">
       <div id="jr-title">HOKKAIDO</div>
-      <div class="chip" id="h-seasons" style="--c:#141414"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.5 7l15 10M19.5 7l-15 10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="6.2" r="3"/><circle cx="17.5" cy="10.2" r="3"/><circle cx="15.4" cy="16.6" r="3"/><circle cx="8.6" cy="16.6" r="3"/><circle cx="6.5" cy="10.2" r="3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 9.5 11 4.5 20 4.5c0 9.5-5 14.5-15 14.5z"/><path d="M5 19l9-9"/></svg></div><div class="tx"><b>4 MUSIM · 4 VIBE</b></div></div><div class="chip" id="h-winter" style="--c:#2F7FD0"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.5 7l15 10M19.5 7l-15 10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg></div><div class="tx"><b>WINTER</b><i>Snow resort · Furano</i></div></div><div class="chip" id="h-summer" style="--c:#6B3FC8"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"/></svg></div><div class="tx"><b>SUMMER</b><i>Ladang bunga · Tomita</i></div></div><div class="chip" id="h-spring" style="--c:#D2406F"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="6.2" r="3"/><circle cx="17.5" cy="10.2" r="3"/><circle cx="15.4" cy="16.6" r="3"/><circle cx="8.6" cy="16.6" r="3"/><circle cx="6.5" cy="10.2" r="3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 9.5 11 4.5 20 4.5c0 9.5-5 14.5-15 14.5z"/><path d="M5 19l9-9"/></svg></div><div class="tx"><b>SPRING &amp; AUTUMN</b><i>Ladang bunga · Furano &amp; Biei</i></div></div><div class="chip" id="h-days" style="--c:#E52530"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div><div class="tx"><b>6 HARI 4 MALAM</b></div></div><div class="chip" id="h-group" style="--c:#141414"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c0-3.6 2.6-6 6-6s6 2.4 6 6M14.5 14.6c3.2-.4 7 1.2 7 5.4"/></svg></div><div class="tx"><b>KUMPULAN KECIL</b><i>6–12 orang</i></div></div>
-      <div class="card" id="c-tomita" style="left:516px;top:676px"><img src="assets/img/tomita.jpg" alt="" /><div class="cl"><b>Ladang bunga Tomita</b><i>Musim panas</i></div></div><div class="card" id="c-fruit" style="left:120px;top:680px"><img src="assets/img/fruit.jpg" alt="" /><div class="cl"><b>Petik buah segar</b><i>Otaru · Jun–Sep</i></div></div><div class="card" id="c-aqua" style="left:120px;top:680px"><img src="assets/img/aquarium.jpg" alt="" /><div class="cl"><b>Otaru Aquarium</b><i>Okt–Mei</i></div></div><div class="card" id="c-ninja" style="left:330px;top:676px"><img src="assets/img/date-jidai.jpg" alt="" /><div class="cl"><b>Sewa baju ninja</b><i>Date Jidai Village</i></div></div><div class="card" id="c-ningle" style="left:516px;top:676px"><img src="assets/img/ningle-terrace.jpg" alt="" /><div class="cl"><b>Ningle Terrace</b><i>Kabin fairytale</i></div></div><div class="card" id="c-kimono" style="left:516px;top:676px"><div class="art"><svg viewBox="0 0 360 210" width="360" height="210">
+      <div class="chip" id="h-seasons" style="--c:#141414"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.5 7l15 10M19.5 7l-15 10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="6.2" r="3"/><circle cx="17.5" cy="10.2" r="3"/><circle cx="15.4" cy="16.6" r="3"/><circle cx="8.6" cy="16.6" r="3"/><circle cx="6.5" cy="10.2" r="3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 9.5 11 4.5 20 4.5c0 9.5-5 14.5-15 14.5z"/><path d="M5 19l9-9"/></svg></div><div class="tx"><b>4 MUSIM · 4 VIBE</b></div></div><div class="chip" id="h-days" style="--c:#E52530"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div><div class="tx"><b>6 HARI 4 MALAM</b></div></div><div class="chip" id="h-group" style="--c:#141414"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c0-3.6 2.6-6 6-6s6 2.4 6 6M14.5 14.6c3.2-.4 7 1.2 7 5.4"/></svg></div><div class="tx"><b>KUMPULAN KECIL</b><i>6–12 orang</i></div></div>
+      <div class="card" id="c-winter" style="left:240px;top:768px"><div class="art" style="background:#CFE6F7"><svg viewBox="0 0 588 250" width="588" height="250">
+  <defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDDF5"/><stop offset="1" stop-color="#EAF4FB"/></linearGradient></defs>
+  <rect width="588" height="250" fill="url(#gw)"/>
+  <circle cx="500" cy="58" r="30" fill="#fff" opacity=".9"/>
+  <path d="M0 250V150L90 70l70 80 70-100 90 130 80-70 90 90 98-40v140z" fill="#9CBFE0"/>
+  <path d="M90 70L65 92 80 88 92 100 103 87 109 92z" fill="#fff"/>
+  <path d="M230 50L212 76 224 72 234 86 244 72 248 76z" fill="#fff"/>
+  <path d="M0 250V205c60-30 120-10 190-20s150-30 230-12 120 6 168-8V250z" fill="#fff"/>
+  <g fill="#2F6B5A"><path d="M60 214l18-48 18 48z"/><path d="M104 220l14-38 14 38z"/><path d="M470 214l18-48 18 48z"/><path d="M514 222l12-32 12 32z"/></g>
+  <g fill="#fff" opacity=".95"><circle cx="40" cy="40" r="6"/><circle cx="150" cy="90" r="5"/><circle cx="330" cy="36" r="7"/><circle cx="420" cy="100" r="5"/><circle cx="560" cy="120" r="6"/><circle cx="270" cy="120" r="5"/></g>
+</svg></div><div class="cl"><b>WINTER</b><i>Snow resort · Furano</i></div></div><div class="card" id="c-tomita" style="left:240px;top:768px"><img src="assets/img/tomita.jpg" alt="" style="object-position:50% 62%" /><div class="cl"><b>Ladang bunga Tomita</b><i>Musim panas</i></div></div><div class="card" id="c-spring" style="left:240px;top:768px"><div class="art" style="background:#FFE3E8"><svg viewBox="0 0 588 250" width="588" height="250">
+  <defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD6E3"/><stop offset="1" stop-color="#FFEBD2"/></linearGradient></defs>
+  <rect width="588" height="250" fill="url(#gs)"/>
+  <circle cx="96" cy="58" r="34" fill="#FFF4D6"/>
+  <path d="M0 250V170c90-40 190-30 290-10s200 20 298-14V250z" fill="#A9D49A"/>
+  <path d="M0 250V205c110-30 220-14 330 0s180 8 258-10V250z" fill="#82BD72"/>
+  <g fill="#F06292"><circle cx="70" cy="190" r="8"/><circle cx="130" cy="176" r="7"/><circle cx="210" cy="184" r="8"/><circle cx="300" cy="170" r="7"/><circle cx="380" cy="182" r="8"/><circle cx="470" cy="172" r="7"/><circle cx="540" cy="186" r="8"/></g>
+  <g fill="#EE7B30"><path d="M90 222c10-12 24-12 32 0-8 12-22 12-32 0z"/><path d="M250 226c10-12 24-12 32 0-8 12-22 12-32 0z"/><path d="M420 224c10-12 24-12 32 0-8 12-22 12-32 0z"/><path d="M510 230c10-12 24-12 32 0-8 12-22 12-32 0z"/></g>
+  <g fill="#fff"><circle cx="70" cy="190" r="3"/><circle cx="210" cy="184" r="3"/><circle cx="380" cy="182" r="3"/><circle cx="540" cy="186" r="3"/></g>
+</svg></div><div class="cl"><b>SPRING &amp; AUTUMN</b><i>Ladang bunga · Furano &amp; Biei</i></div></div><div class="card" id="c-fruit" style="left:240px;top:768px"><img src="assets/img/fruit.jpg" alt="" style="object-position:50% 50%" /><div class="cl"><b>Petik buah segar</b><i>Otaru · Jun–Sep</i></div></div><div class="card" id="c-aqua" style="left:240px;top:768px"><img src="assets/img/aquarium.jpg" alt="" style="object-position:50% 30%" /><div class="cl"><b>Otaru Aquarium</b><i>Otaru · Okt–Mei</i></div></div><div class="card" id="c-ninja" style="left:240px;top:768px"><img src="assets/img/date-jidai.jpg" alt="" style="object-position:50% 50%" /><div class="cl"><b>Sewa baju ninja</b><i>Date Jidai Village</i></div></div><div class="card" id="c-ningle" style="left:240px;top:768px"><img src="assets/img/ningle-terrace.jpg" alt="" style="object-position:50% 55%" /><div class="cl"><b>Ningle Terrace</b><i>Kabin fairytale · Furano</i></div></div><div class="card" id="c-kimono" style="left:240px;top:768px"><div class="art" style="background:#FDE3E6"><svg viewBox="0 0 360 210" width="360" height="210">
   <rect width="360" height="210" fill="#FDE3E6"/>
   <circle cx="60" cy="46" r="22" fill="#F9C6CD"/><circle cx="312" cy="150" r="30" fill="#F9C6CD"/>
   <path d="M118 36h124l16 22 62 18-10 64-52-12-6 74H108l-6-74-52 12-10-64 62-18z" fill="#E52530" transform="translate(0 -10) scale(1 .9) translate(0 12)"/>
@@ -78,7 +115,7 @@
   <rect x="124" y="104" width="112" height="30" rx="6" fill="#141414"/>
   <rect x="156" y="98" width="48" height="42" rx="8" fill="#B3202F"/>
   <path d="M90 62c8 20 22 34 36 42M270 62c-8 20-22 34-36 42" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
-</svg></div><div class="cl"><b>Pakai kimono</b><i>Keliling Sapporo</i></div></div><div class="card" id="c-ramen" style="left:516px;top:676px"><div class="art"><svg viewBox="0 0 360 210" width="360" height="210">
+</svg></div><div class="cl"><b>Pakai kimono</b><i>Keliling Sapporo</i></div></div><div class="card" id="c-ramen" style="left:240px;top:768px"><div class="art" style="background:#FFE9D2"><svg viewBox="0 0 360 210" width="360" height="210">
   <rect width="360" height="210" fill="#FFE9D2"/>
   <circle cx="300" cy="46" r="26" fill="#FFD9A8"/>
   <path d="M120 70c-10-22 14-26 4-48M172 66c-10-24 14-28 4-52M224 70c-10-22 14-26 4-48" stroke="#E9B98B" stroke-width="7" fill="none" stroke-linecap="round"/>
@@ -91,8 +128,8 @@
   <path d="M248 26l78 92M266 20l74 90" stroke="#141414" stroke-width="7" stroke-linecap="round"/>
 </svg></div><div class="cl"><b>Wagyu ramen</b><i>Malam di Sapporo</i></div></div>
       <div id="stmt"><div>BUKAN SEKADAR</div><div><span>BERGAMBAR.</span></div></div>
-      <i class="sn" style="left:635px;top:368px;width:26px;height:26px"></i><i class="sn" style="left:803px;top:342px;width:14px;height:14px"></i><i class="sn" style="left:890px;top:467px;width:14px;height:14px"></i><i class="sn" style="left:657px;top:479px;width:14px;height:14px"></i><i class="sn" style="left:935px;top:459px;width:18px;height:18px"></i><i class="sn" style="left:489px;top:352px;width:26px;height:26px"></i><i class="sn" style="left:684px;top:347px;width:18px;height:18px"></i><i class="sn" style="left:516px;top:471px;width:26px;height:26px"></i><i class="sn" style="left:500px;top:541px;width:14px;height:14px"></i><i class="sn" style="left:955px;top:387px;width:14px;height:14px"></i><i class="sn" style="left:765px;top:479px;width:26px;height:26px"></i><i class="sn" style="left:495px;top:386px;width:14px;height:14px"></i><i class="sn" style="left:755px;top:549px;width:18px;height:18px"></i><i class="sn" style="left:618px;top:437px;width:18px;height:18px"></i><i class="sn" style="left:746px;top:360px;width:22px;height:22px"></i><i class="sn" style="left:756px;top:538px;width:18px;height:18px"></i>
-      <i class="pt" style="left:522px;top:478px;background:#FFB3CB"></i><i class="pt" style="left:660px;top:354px;background:#F28DB2"></i><i class="pt" style="left:758px;top:345px;background:#FFB3CB"></i><i class="pt" style="left:724px;top:504px;background:#E86A3D"></i><i class="pt" style="left:867px;top:410px;background:#E86A3D"></i><i class="pt" style="left:769px;top:446px;background:#F2994A"></i><i class="pt" style="left:623px;top:393px;background:#FFB3CB"></i><i class="pt" style="left:827px;top:529px;background:#FFB3CB"></i><i class="pt" style="left:511px;top:477px;background:#F2994A"></i><i class="pt" style="left:738px;top:456px;background:#F2994A"></i><i class="pt" style="left:843px;top:444px;background:#F2994A"></i><i class="pt" style="left:781px;top:348px;background:#F28DB2"></i><i class="pt" style="left:732px;top:437px;background:#FFB3CB"></i><i class="pt" style="left:857px;top:417px;background:#FFB3CB"></i><i class="pt" style="left:947px;top:455px;background:#E86A3D"></i><i class="pt" style="left:490px;top:501px;background:#F28DB2"></i>
+      
+      
     </div>
     <div id="endcard"><img id="logo" src="assets/img/logo.png" alt="Jet Kertas Travels Sdn Bhd" /></div>
   </div>
@@ -134,49 +171,43 @@
     /* ---- "setiap musim berlainan vibe" ---- */
     chipIn("#h-seasons", A(5.1), A(7.35));
 
-    /* ---- Winter: snow resort Furano ---- */
-    chipIn("#h-winter", A(7.45), A(10.1));
-    pulse("#p-furano", A(7.55)); hot("#p-furano", A(7.5), A(10.0));
-    document.querySelectorAll(".sn").forEach((el, i) => {
-      const t = A(7.45) + (i % 8) * 0.12;
-      tl.fromTo(el, { opacity: 0, y: -20 }, { opacity: 0.95, y: 40, duration: 0.3, ease: "power1.out" }, t);
-      tl.to(el, { y: 300 + (i % 4) * 40, x: (i % 2 ? 24 : -24), duration: 2.0, ease: "none" }, t + 0.3);
-      tl.to(el, { opacity: 0, duration: 0.3, ease: "power1.in" }, t + 2.0);
-    });
+    /* ---- explain mode: the cut-out presenter above, one picture card below, a mini route map in the corner ---- */
+    const miniOn = (key, base, t0, t1) => {
+      tl.to("#m-" + key, { attr: { r: 38 }, fill: "#E52530", duration: 0.25, ease: "back.out(2)" }, t0);
+      tl.to("#m-" + key, { attr: { r: base }, fill: "#141414", duration: 0.2, ease: "power2.in" }, t1 - 0.2);
+    };
+    tl.to("#world", { opacity: 0.34, duration: 0.45, ease: "power2.inOut" }, A(7.3));
+    tl.to(".pin", { opacity: 0, duration: 0.3, ease: "power2.in" }, A(7.3));
+    tl.to("#plane", { opacity: 0, duration: 0.3, ease: "power2.in" }, A(7.3));
+    tl.to("#routes", { opacity: 0, duration: 0.3, ease: "power2.in" }, A(7.3));
+    tl.fromTo("#pcut", { opacity: 0, x: -20, y: -40, scale: 0.58 }, { opacity: 1, x: -20, y: -260, scale: 0.58, duration: 0.55, ease: "power3.out" }, A(7.3));
+    tl.to("#pcut", { opacity: 0, y: -60, duration: 0.3, ease: "power2.in" }, A(30.2));
+    tl.fromTo("#mini", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, A(7.55));
+    tl.to("#mini", { opacity: 0, duration: 0.25, ease: "power2.in" }, A(30.15));
 
-    /* ---- Summer: Tomita ---- */
-    chipIn("#h-summer", A(10.2), A(12.65));
-    pinPop("#p-tomita", A(10.25)); pulse("#p-tomita", A(10.4));
-    cardIn("#c-tomita", A(10.4), A(12.7));
-
-    /* ---- Spring & Autumn: Furano + Biei ---- */
-    chipIn("#h-spring", A(12.75), A(15.98));
-    document.querySelectorAll(".pt").forEach((el, i) => {
-      const t = A(12.75) + (i % 8) * 0.2;
-      tl.fromTo(el, { opacity: 0, y: -20, rotation: 0 }, { opacity: 0.95, y: 30, rotation: 40, duration: 0.3, ease: "power1.out" }, t);
-      tl.to(el, { y: 280 + (i % 4) * 40, x: (i % 2 ? 40 : -40), rotation: 220, duration: 1.8, ease: "none" }, t + 0.3);
-      tl.to(el, { opacity: 0, duration: 0.3, ease: "power1.in" }, t + 1.8);
-    });
-    pulse("#p-furano", A(14.85)); hot("#p-furano", A(14.8), A(15.9));
-    draw("#rt-biei", A(15.3), 0.5); pinPop("#p-biei", A(15.55)); pulse("#p-biei", A(15.6));
+    cardIn("#c-winter", A(7.7), A(10.1));            miniOn("furano", 18, A(7.75), A(10.05));
+    cardIn("#c-tomita", A(10.2), A(12.65));           miniOn("tomita", 13, A(10.25), A(12.6));
+    cardIn("#c-spring", A(12.75), A(15.98));          miniOn("furano", 18, A(12.8), A(15.35));
+                                                      miniOn("biei", 13, A(15.4), A(15.95));
 
     /* ---- "bukan setakat bergambar" ---- */
-    tl.to("#world", { opacity: 0.22, duration: 0.35, ease: "power2.inOut" }, A(16.05));
     tl.fromTo("#stmt", { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, A(16.1));
     tl.to("#stmt", { opacity: 0, y: -20, filter: "blur(6px)", duration: 0.25, ease: "power2.in" }, A(17.55));
-    tl.to("#world", { opacity: 1, duration: 0.35, ease: "power2.inOut" }, A(17.6));
 
-    /* ---- experiences, one per spoken line ---- */
-    pulse("#p-otaru", A(17.95)); hot("#p-otaru", A(17.9), A(21.65));
+    /* ---- experiences, one picture per spoken line ---- */
     cardIn("#c-fruit", A(17.95), A(19.9));
-    cardIn("#c-aqua", A(20.0), A(21.7));
-    pulse("#p-nobo", A(21.8)); hot("#p-nobo", A(21.75), A(24.1));
-    cardIn("#c-ninja", A(21.8), A(24.15));
-    pulse("#p-furano", A(24.3)); hot("#p-furano", A(24.25), A(25.85));
-    cardIn("#c-ningle", A(24.3), A(25.9));
-    pulse("#p-sapporo", A(25.95)); hot("#p-sapporo", A(25.9), A(30.4));
+    cardIn("#c-aqua", A(20.0), A(21.7));              miniOn("otaru", 18, A(17.95), A(21.65));
+    cardIn("#c-ninja", A(21.8), A(24.15));            miniOn("nobo", 18, A(21.8), A(24.1));
+    cardIn("#c-ningle", A(24.3), A(25.9));            miniOn("furano", 18, A(24.3), A(25.85));
     cardIn("#c-kimono", A(25.95), A(27.9));
-    cardIn("#c-ramen", A(28.05), A(30.5));
+    cardIn("#c-ramen", A(28.05), A(30.5));            miniOn("sapporo", 22, A(25.95), A(30.3));
+
+    /* ---- back to the big map for the recap ---- */
+    tl.to("#world", { opacity: 1, duration: 0.45, ease: "power2.inOut" }, A(30.4));
+    tl.to(".pin", { opacity: 1, duration: 0.45, ease: "power2.out" }, A(30.45));
+    tl.to("#plane", { opacity: 1, duration: 0.45, ease: "power2.out" }, A(30.45));
+    tl.to("#routes", { opacity: 1, duration: 0.45, ease: "power2.out" }, A(30.45));
+    draw("#rt-biei", A(30.7), 0.4);
 
     /* ---- recap: the whole trip as numbered stops ---- */
     ["#p-otaru-day", "#p-nobo-day", "#p-furano-day", "#p-sapporo-day"].forEach((id, i) => {
