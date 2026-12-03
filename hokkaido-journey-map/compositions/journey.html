@@ -1,0 +1,194 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Montserrat", sans-serif; }
+    #jr-bg { position: absolute; inset: 0; background: radial-gradient(1300px 1100px at 50% 42%, #D7E9F2 0%, #B6D2E1 100%); }
+    #world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+    #world svg { position: absolute; left: 0; top: 0; overflow: visible; }
+    .pin { position: absolute; width: 0; height: 0; opacity: 0; }
+    .pin .dot { position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%;
+      background: #E52530; border: 6px solid #fff; box-shadow: 0 5px 12px rgba(0,0,0,.35); }
+    .pin.hub .dot { left: -24px; top: -24px; width: 48px; height: 48px; border-width: 8px; background: #141414; }
+    .pin.sm .dot { left: -13px; top: -13px; width: 26px; height: 26px; border-width: 5px; }
+    .pin .pulse { position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%;
+      border: 5px solid #E52530; opacity: 0; }
+    .pin.hub .pulse { left: -24px; top: -24px; width: 48px; height: 48px; border-color: #141414; }
+    .pin .lab { position: absolute; white-space: nowrap; padding: 6px 16px 7px; border-radius: 22px; background: #fff;
+      color: #141414; font: 800 28px/1.1 "Montserrat", sans-serif; box-shadow: 0 5px 14px rgba(0,0,0,.25); }
+    .pin.sm .lab { font-size: 28px; padding: 5px 14px 6px; }
+    .pin .day { position: absolute; left: -34px; top: 28px; padding: 4px 12px; border-radius: 14px; background: #141414;
+      color: #fff; font: 800 28px/1.1 "Montserrat", sans-serif; letter-spacing: 1px; opacity: 0; white-space: nowrap; }
+    #p-nobo .day { top: 62px; left: 4px; }
+    #plane { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    #plane svg { position: absolute; left: -38px; top: -32px; width: 76px; height: 64px; filter: drop-shadow(0 6px 8px rgba(0,0,0,.3)); }
+    #ui { position: absolute; inset: 0; }
+    #jr-title { position: absolute; left: 0; width: 1080px; top: 316px; text-align: center; opacity: 0;
+      font: 900 108px/1 "Montserrat", sans-serif; color: #E52530; letter-spacing: 4px;
+      text-shadow: 0 4px 0 #fff, 0 10px 24px rgba(0,0,0,.22); }
+    .chip { position: absolute; left: 120px; top: 300px; display: flex; align-items: center; gap: 16px;
+      padding: 14px 30px 14px 20px; border-radius: 48px; background: var(--c); color: #fff;
+      box-shadow: 0 12px 28px rgba(0,0,0,.3); opacity: 0; }
+    .chip .ic { display: flex; gap: 6px; }
+    .chip .ic svg { width: 46px; height: 46px; }
+    .chip b { display: block; font: 800 34px/1.1 "Montserrat", sans-serif; letter-spacing: .5px; }
+    .chip i { display: block; font: 600 28px/1.2 "Montserrat", sans-serif; font-style: normal; opacity: .95; }
+    .card { position: absolute; width: 360px; background: #fff; border-radius: 26px; overflow: hidden; opacity: 0;
+      box-shadow: 0 20px 44px rgba(0,0,0,.4); border: 6px solid #fff; }
+    .card img, .card .art { display: block; width: 348px; height: 204px; object-fit: cover; }
+    .card .art svg { display: block; }
+    .cl { padding: 12px 14px 14px; background: #fff; }
+    .cl b { display: block; font: 800 28px/1.15 "Montserrat", sans-serif; color: #141414; }
+    .cl i { display: block; font: 700 28px/1.2 "Montserrat", sans-serif; font-style: normal; color: #B3202F; }
+    #stmt { position: absolute; left: 0; width: 1080px; top: 700px; text-align: center; opacity: 0; }
+    #stmt div { font: 900 92px/1.12 "Montserrat", sans-serif; color: #141414; }
+    #stmt span { display: inline-block; margin-top: 8px; padding: 6px 28px 10px; border-radius: 18px; background: #E52530; color: #fff; }
+    .sn { position: absolute; border-radius: 50%; background: #fff; border: 3px solid #8CC3EE; opacity: 0; box-shadow: 0 3px 8px rgba(47,127,208,.35); }
+    .pt { position: absolute; width: 22px; height: 14px; border-radius: 50% 50% 50% 0; opacity: 0; }
+    #endcard { position: absolute; inset: 0; background: #fff; clip-path: circle(0px at 770px 1125px); }
+    #logo { position: absolute; left: 150px; top: 410px; width: 780px; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="journey" data-width="1080" data-height="1920">
+    <div id="jr-bg"></div>
+    <div id="world">
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+        <defs><path id="land" d="M1387.7,21.1L1395.1,25L1412.8,25L1420.2,26.9L1406.9,31.7L1387.7,27.8L1353.8,15.3L1355.3,11.4L1364.1,11.4L1373,13.4L1381.8,16.3ZM2155.3,459.3L2161.2,459.3L2174.5,464L2178.9,466.9L2175.9,471.6L2173,473.5L2164.1,474.5L2159.7,476.4L2152.3,487.8L2146.4,489.7L2131.7,493.5L2127.2,495.4L2121.3,502.1L2116.9,504L2105.1,501.1L2099.2,503.1L2094.8,505.9L2093.3,511.6L2088.9,517.3L2078.5,527.8L2075.6,532.5L2072.6,538.2L2069.7,552.5L2066.7,559.1L2063.8,562.9L2053.4,578.1L2057.9,581.9L2053.4,583.8L2044.6,582.9L2037.2,580L2026.9,573.4L2019.5,574.3L2006.2,578.1L1964.9,579.1L1956,583.8L1947.2,593.3L1935.3,598.1L1904.4,602.8L1897,604.7L1892.5,609.4L1889.6,617L1891.1,627.5L1895.5,629.4L1902.9,629.4L1910.3,632.2L1905.8,636.9L1901.4,639.8L1886.6,640.7L1885.2,643.6L1883.7,647.4L1880.7,652.1L1871.9,657.8L1861.5,657.8L1842.4,652.1L1849.7,665.4L1852.7,672L1849.7,678.6L1846.8,682.4L1840.9,684.3L1812.8,689L1799.6,688.1L1786.3,683.3L1775.9,672.9L1775.9,667.3L1775.9,660.6L1774.5,654L1767.1,652.1L1762.7,651.2L1759.7,651.2L1758.2,650.2L1755.3,652.1L1752.3,654L1747.9,661.6L1744.9,663.5L1742,666.3L1737.6,672.9L1733.1,681.5L1731.7,688.1L1734.6,696.6L1740.5,702.3L1746.4,707.9L1752.3,713.6L1734.6,719.3L1677,705.1L1644.6,707.9L1634.2,714.6L1621,711.7L1591.4,701.3L1587,698.5L1584.1,693.8L1581.1,689L1579.6,682.4L1578.2,676.7L1572.2,674.8L1563.4,675.8L1505.8,690L1448.3,718.3L1384.8,763.7L1344.9,812.8L1283,866.5L1256.4,898.5L1204.7,981.1L1163.4,1056.1L1156,1079.5L1154.5,1105.7L1159,1137.5L1159,1149.6L1159,1161.8L1156,1173.9L1145.7,1218.7L1141.3,1229.8L1129.4,1240.1L1125,1265.2L1119.1,1272.7L1113.2,1269.9L1104.4,1262.4L1095.5,1254.1L1091.1,1248.5L1088.1,1238.2L1077.8,1227.1L1067.5,1217.7L1004,1174.8L921.3,1145.9L834.2,1094.5L798.8,1083.3L726.5,1029.9L701.4,1004.6L679.3,978.3L636.5,972.7L602.5,950.2L580.4,923.9L573,919.2L564.1,917.3L536.1,900.3L497.7,890.9L462.3,891.9L425.4,899.4L376.7,920.1L308.8,973.6L297,979.3L289.6,986.8L283.7,988.6L279.3,989.6L274.8,990.5L270.4,993.3L237.9,1015.8L230.6,1024.3L206.9,1058L201,1064.6L196.6,1066.4L190.7,1067.4L186.3,1066.4L181.8,1064.6L178.9,1061.7L174.5,1056.1L173,1051.4L174.5,1048.6L190.7,1052.4L193.7,1050.5L195.1,1044.9L190.7,1041.1L178.9,1037.4L170,1030.8L167.1,1027.1L164.1,1022.4L159.7,999.9L91.8,920.1L72.6,911.6L62.3,911.6L35.7,916.3L6.2,910.7L-4.1,911.6L-21.8,920.1L-38.1,935.1L-52.8,953L-76.5,993.3L-85.3,1015.8L-91.2,1039.3L-94.2,1064.6L-89.7,1089.8L-77.9,1103.8L-35.1,1126.3L-21.8,1137.5L7.7,1171.1L15.1,1174.8L25.4,1173L40.1,1168.3L66.7,1165.5L75.6,1163.6L83,1159L108,1176.7L113.9,1191.6L134.6,1219.6L140.5,1227.1L156.8,1237.3L162.7,1244.8L190.7,1280.1L198.1,1286.6L205.5,1291.3L214.3,1294.1L224.6,1295L235,1297.8L243.8,1303.4L276.3,1333.1L282.2,1343.3L279.3,1348L260.1,1350.8L251.2,1354.5L243.8,1359.1L218.7,1385.1L204,1391.6L184.8,1386L149.4,1365.6L128.7,1359.1L108,1359.1L90.3,1370.3L81.5,1373L77,1365.6L80,1357.3L87.4,1352.6L91.8,1347L88.9,1336.8L81.5,1329.4L71.1,1326.6L60.8,1328.5L53.4,1335L49,1344.3L43.1,1368.4L38.7,1378.6L13.6,1391.6L10.6,1395.3L4.7,1399L-15.9,1405.5L-23.3,1408.3L-32.2,1428.7L-27.8,1473.1L-32.2,1490.7L-45.5,1500.9L-97.1,1517.5L-103,1523L-110.4,1531.4L-116.3,1541.5L-119.3,1552.6L-123.7,1561.8L-134,1560L-153.2,1550.7L-157.6,1551.7L-165,1554.4L-168,1555.4L-172.4,1553.5L-184.2,1545.2L-188.6,1543.4L-193.1,1538.7L-197.5,1528.6L-203.4,1506.4L-216.7,1475L-218.2,1462.9L-215.2,1450.9L-207.8,1434.2L-201.9,1399.9L-179.8,1364.7L-175.4,1342.4L-173.9,1340.5L-165,1341.5L-160.6,1340.5L-157.6,1335L-156.2,1330.3L-156.2,1318.2L-156.2,1314.5L-157.6,1309.9L-159.1,1307.1L-157.6,1304.3L-154.7,1301.5L-150.3,1299.7L-148.8,1293.1L-148.8,1283.8L-147.3,1280.1L-150.3,1271.7L-151.7,1261.5L-153.2,1251.3L-150.3,1242.9L-163.5,1227.1L-184.2,1188.8L-197.5,1174.8L-238.8,1156.2L-246.2,1146.8L-246.2,1144L-249.2,1141.2L-256.5,1125.3L-261,1122.5L-272.8,1117.9L-292,1102.9L-296.4,1096.4L-300.8,1083.3L-305.2,1060.8L-302.3,1050.5L-297.9,1039.3L-280.1,1010.2L-275.7,998L-271.3,972.7L-271.3,948.3L-277.2,906.9L-272.8,885.3L-259.5,864.6L-243.2,857.1L-203.4,855.2L-193.1,852.3L-187.2,847.6L-169.4,826L-166.5,823.1L-162.1,821.3L-157.6,820.3L-153.2,818.4L-150.3,812.8L-139.9,791.1L-134,783.5L-126.6,780.7L-117.8,788.2L-108.9,804.3L-103,810.9L-94.2,812.8L-85.3,805.2L-82.4,793L-80.9,779.8L-77.9,774.1L-70.6,769.4L-64.7,759L-54.3,736.3L-48.4,727.8L-20.4,699.4L-2.7,688.1L4.7,678.6L6.2,668.2L3.2,659.7L-4.1,651.2L-7.1,638.8L-10,630.3L-29.2,601.9L-42.5,586.7L-58.7,574.3L-70.6,558.2L-75,536.3L-61.7,494.5L-41,494.5L-30.7,492.6L-23.3,485.9L-21.8,481.2L-20.4,475.4L-18.9,469.7L-15.9,466.9L-10,467.8L-4.1,471.6L0.3,476.4L3.2,478.3L10.6,481.2L44.6,507.8L52,514.5L65.2,530.6L72.6,537.3L102.1,551.5L106.6,555.3L112.5,563.9L116.9,566.7L122.8,568.6L164.1,562L196.6,549.6L205.5,547.7L209.9,551.5L205.5,558.2L202.5,568.6L209.9,578.1L214.3,580L229.1,581.9L246.8,589.5L255.6,591.4L264.5,596.2L270.4,598.1L277.8,597.1L283.7,596.2L294,590.5L325,565.8L353.1,536.3L363.4,519.2L373.7,498.3L381.1,473.5L381.1,447.8L375.2,432.6L353.1,397.3L348.6,382L348.6,370.5L354.5,361L360.4,350.5L353.1,328.5L350.1,322.8L351.6,312.2L341.3,287.4L338.3,274.9L341.3,264.4L347.2,250.9L359,229.9L364.9,223.1L375.2,217.4L384.1,212.6L401.8,209.7L409.2,206.8L416.5,202L440.1,182.8L453.4,166.5L463.8,147.3L471.1,120.3L474.1,97.2L475.6,73.2L469.7,-46.5L474.1,-66.8L506.6,-130.8L525.8,-230.8L527.2,-256L521.3,-327.1L509.5,-396.4L496.2,-437.5L441.6,-559L435.7,-583.6L440.1,-609.2L443.1,-613.1L450.5,-623.9L453.4,-628.8L456.4,-635.7L456.4,-640.6L457.9,-646.6L466.7,-661.3L466.7,-671.2L462.3,-689.9L462.3,-698.8L462.3,-708.6L466.7,-717.5L474.1,-725.4L478.5,-721.5L481.5,-717.5L481.5,-710.6L483,-702.7L484.4,-697.8L488.9,-696.8L499.2,-700.7L518.4,-703.7L537.6,-709.6L552.3,-719.5L556.8,-721.5L559.7,-724.4L559.7,-731.3L559.7,-739.2L561.2,-745.2L567.1,-755L577.4,-763.9L587.7,-766.9L595.1,-760L601,-743.2L605.5,-736.3L611.4,-733.3L617.3,-728.4L633.5,-696.8L649.7,-680L685.2,-652.5L701.4,-637.7L766.5,-555.7L831.3,-473.7L862.3,-407.2L869.7,-395.5L883,-385.7L903.6,-351.5L983.3,-259.9L996.6,-252.1L1012.8,-223.9L1037.9,-206.5L1068.9,-172.5L1104.4,-144.3L1113.2,-141.4L1119.1,-138.5L1135.3,-121.1L1142.7,-114.3L1160.4,-109.4L1164.9,-106.5L1172.2,-89.1L1172.2,-86.2L1182.6,-72.6L1187,-69.7L1247.5,-33L1339,3.7L1339,7.6L1305.1,2.8L1299.2,7.6L1302.1,11.4L1311,21.1L1313.9,25L1319.9,47.1L1322.8,44.2L1325.8,42.3L1331.7,49.1L1336.1,52L1342,53.9L1402.5,54.9L1405.5,56.8L1417.3,43.3L1423.2,37.5L1430.6,35.6L1479.3,37.5L1494,44.2L1501.4,51L1501.4,52.9L1495.5,53.9L1488.1,58.7L1482.2,65.5L1473.4,93.4L1488.1,100.1L1494,100.1L1498.4,97.2L1502.9,91.5L1508.8,82.8L1511.7,73.2L1513.2,64.5L1519.1,48.1L1530.9,43.3L1538.3,50L1535.3,66.4L1541.3,83.8L1544.2,90.5L1551.6,93.4L1554.5,98.2L1561.9,116.5L1564.9,120.3L1569.3,123.2L1585.5,136.7L1592.9,139.6L1607.7,144.4L1665.2,154L1734.6,159.8L1753.8,155.9L1771.5,144.4L1818.7,92.4L1855.6,48.1L1860.1,42.3L1889.6,23L1908.8,2.8L1916.2,-0.1L1923.5,-5.9L1942.7,-43.6L1959,-59.1L1967.8,-68.8L1970.8,-80.4L1973.7,-84.3L1976.7,-86.2L1981.1,-86.2L1984.1,-74.6L1991.4,-61L1994.4,-55.2L1992.9,-30.1L1984.1,-8.8L1960.4,23L1954.5,35.6L1951.6,62.6L1947.2,72.2L1910.3,120.3L1899.9,138.6L1891.1,158.8L1883.7,179.9L1888.1,189.5L1885.2,201.1L1880.7,212.6L1877.8,225.1L1871.9,233.7L1870.4,239.4L1870.4,247.1L1871.9,251.9L1888.1,289.3L1894,297.9L1920.6,327.5L1926.5,335.2L1930.9,344.7L1933.9,356.2L1933.9,368.6L1935.3,372.5L1941.3,378.2L1944.2,387.7L1948.6,401.1L1960.4,448.8L1967.8,470.7L1982.6,489.7L2001.8,505L1988.5,507.8L1963.4,485L1951.6,482.1L1947.2,486.9L1947.2,492.6L1948.6,499.2L1956,501.1L1963.4,503.1L1969.3,506.9L1972.2,510.7L1964.9,512.6L1972.2,521.1L1984.1,527.8L1997.3,531.6L2032.8,534.4L2043.1,539.2L2053.4,547.7L2054.9,541.1L2050.5,537.3L2046.1,532.5L2044.6,524.9L2047.5,521.1L2062.3,506.9L2080,487.8L2084.4,484L2094.8,481.2L2100.7,478.3L2103.6,474.5L2105.1,470.7L2106.6,466.9L2112.5,463.1L2118.4,462.1L2137.6,463.1L2140.5,462.1L2146.4,456.4L2147.9,455.4L2150.8,455.4L2152.3,457.4L2153.8,458.3ZM-393.8,1098.2L-387.9,1104.8L-392.3,1116L-405.6,1136.6L-408.6,1151.5L-408.6,1164.6L-410,1177.6L-417.4,1189.8L-432.2,1204.7L-436.6,1202.8L-441,1198.2L-442.5,1192.6L-442.5,1186L-444,1181.4L-445.5,1176.7L-445.5,1164.6L-445.5,1159.9L-449.9,1153.4L-451.4,1147.8L-449.9,1137.5L-445.5,1127.2L-439.6,1118.8L-433.7,1114.1L-429.2,1113.2L-420.4,1110.4L-415.9,1110.4L-410,1108.5L-398.2,1100.1ZM1967.8,342.8L1982.6,352.4L1988.5,359.1L1990,363.9L1984.1,367.7L1969.3,371.5L1964.9,375.3L1961.9,383L1957.5,384.9L1953.1,383L1954.5,373.4L1959,368.6L1970.8,362.9L1976.7,358.1L1923.5,331.4L1959,338.1ZM1615.1,144.4L1618,144.4L1615.1,144.4ZM335.3,-563L338.3,-555.1L335.3,-549.2L330.9,-543.3L328,-535.5L325,-532.5L310.3,-521.8L304.4,-520.8L297,-522.7L274.8,-536.5L261.5,-548.2L254.2,-562L260.1,-573.8L258.6,-576.7L255.6,-582.6L254.2,-585.6L268.9,-602.3L274.8,-605.2L283.7,-608.2L297,-603.3L310.3,-594.4L320.6,-583.6ZM221.7,-725.4L229.1,-720.5L230.6,-710.6L224.6,-650.5L221.7,-633.8L215.8,-617L212.8,-624.9L212.8,-627.9L215.8,-632.8L205.5,-653.4L199.6,-667.2L198.1,-679.1L201,-707.7L199.6,-713.6L187.7,-733.3L190.7,-735.3L192.2,-736.3L195.1,-735.3L196.6,-733.3L198.1,-730.3L204,-719.5L208.4,-719.5L215.8,-723.4ZM-466.1,1495.3L-464.7,1497.2L-463.2,1499.9L-466.1,1505.5L-477.9,1511L-479.4,1509.2L-480.9,1501.8L-480.9,1497.2L-479.4,1494.4L-476.5,1494.4L-473.5,1495.3Z"/></defs>
+        <path d="M-619.3 1671.6L-619.3 -871.7M-209.3 1671.6L-209.3 -871.7M200.7 1671.6L200.7 -871.7M610.7 1671.6L610.7 -871.7M1020.7 1671.6L1020.7 -871.7M1430.7 1671.6L1430.7 -871.7M1840.7 1671.6L1840.7 -871.7M2250.7 1671.6L2250.7 -871.7M-619.3 1780.4L2332.7 1780.4M-619.3 1232.9L2332.7 1232.9M-619.3 676.8L2332.7 676.8M-619.3 111.6L2332.7 111.6M-619.3 -463.3L2332.7 -463.3M-619.3 -1048.3L2332.7 -1048.3" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+        <use href="#land" transform="translate(9 12)" fill="#7FA0B3" opacity=".5"/>
+        <use href="#land" fill="#FFFCF4" stroke="#C9BA9A" stroke-width="4" stroke-linejoin="round"/>
+        <g fill="none" stroke="#E52530" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+          <path id="rt-otaru" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" d="M346 642 Q 262 604 201.1 569.7"/>
+          <path id="rt-nobo" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" d="M346 642 Q 476 836 270.8 978.8"/>
+          <path id="rt-furano" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" d="M346 642 Q 560 484 767.7 484.6"/>
+          <path id="rt-biei" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" d="M767.7 484.6 L787 441.7 L803 345"/>
+        </g>
+      </svg>
+      <div class="pin hub" id="p-sapporo" style="left:346px;top:642px"><div class="pulse" id="p-sapporo-pulse"></div><div class="dot"></div><div class="lab" id="p-sapporo-lab" style="left:30px;top:-20px">SAPPORO</div><div class="day" id="p-sapporo-day">HARI 5</div></div><div class="pin " id="p-otaru" style="left:201.1px;top:569.7px"><div class="pulse" id="p-otaru-pulse"></div><div class="dot"></div><div class="lab" id="p-otaru-lab" style="left:-22px;top:-74px">OTARU</div><div class="day" id="p-otaru-day">HARI 2</div></div><div class="pin " id="p-nobo" style="left:270.8px;top:978.8px"><div class="pulse" id="p-nobo-pulse"></div><div class="dot"></div><div class="lab" id="p-nobo-lab" style="left:6px;top:26px">NOBORIBETSU</div><div class="day" id="p-nobo-day">HARI 3</div></div><div class="pin " id="p-furano" style="left:767.7px;top:484.6px"><div class="pulse" id="p-furano-pulse"></div><div class="dot"></div><div class="lab" id="p-furano-lab" style="right:28px;top:-18px">FURANO</div><div class="day" id="p-furano-day">HARI 4</div></div><div class="pin sm" id="p-tomita" style="left:787px;top:441.7px"><div class="pulse" id="p-tomita-pulse"></div><div class="dot"></div><div class="lab" id="p-tomita-lab" style="right:24px;top:-40px">TOMITA</div></div><div class="pin sm" id="p-biei" style="left:803px;top:345px"><div class="pulse" id="p-biei-pulse"></div><div class="dot"></div><div class="lab" id="p-biei-lab" style="right:24px;top:-18px">BIEI</div></div>
+      <div id="plane"><svg viewBox="0 0 76 64"><polygon points="0,0 76,32 0,64 16,32" fill="#E52530"/><polygon points="16,32 76,32 0,64" fill="#B3202F"/></svg></div>
+    </div>
+
+    <div id="ui">
+      <div id="jr-title">HOKKAIDO</div>
+      <div class="chip" id="h-seasons" style="--c:#141414"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.5 7l15 10M19.5 7l-15 10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="6.2" r="3"/><circle cx="17.5" cy="10.2" r="3"/><circle cx="15.4" cy="16.6" r="3"/><circle cx="8.6" cy="16.6" r="3"/><circle cx="6.5" cy="10.2" r="3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 9.5 11 4.5 20 4.5c0 9.5-5 14.5-15 14.5z"/><path d="M5 19l9-9"/></svg></div><div class="tx"><b>4 MUSIM · 4 VIBE</b></div></div><div class="chip" id="h-winter" style="--c:#2F7FD0"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.5 7l15 10M19.5 7l-15 10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg></div><div class="tx"><b>WINTER</b><i>Snow resort · Furano</i></div></div><div class="chip" id="h-summer" style="--c:#6B3FC8"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"/></svg></div><div class="tx"><b>SUMMER</b><i>Ladang bunga · Tomita</i></div></div><div class="chip" id="h-spring" style="--c:#D2406F"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="6.2" r="3"/><circle cx="17.5" cy="10.2" r="3"/><circle cx="15.4" cy="16.6" r="3"/><circle cx="8.6" cy="16.6" r="3"/><circle cx="6.5" cy="10.2" r="3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 9.5 11 4.5 20 4.5c0 9.5-5 14.5-15 14.5z"/><path d="M5 19l9-9"/></svg></div><div class="tx"><b>SPRING &amp; AUTUMN</b><i>Ladang bunga · Furano &amp; Biei</i></div></div><div class="chip" id="h-days" style="--c:#E52530"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div><div class="tx"><b>6 HARI 4 MALAM</b></div></div><div class="chip" id="h-group" style="--c:#141414"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c0-3.6 2.6-6 6-6s6 2.4 6 6M14.5 14.6c3.2-.4 7 1.2 7 5.4"/></svg></div><div class="tx"><b>KUMPULAN KECIL</b><i>6–12 orang</i></div></div>
+      <div class="card" id="c-tomita" style="left:516px;top:676px"><img src="assets/img/tomita.jpg" alt="" /><div class="cl"><b>Ladang bunga Tomita</b><i>Musim panas</i></div></div><div class="card" id="c-fruit" style="left:120px;top:680px"><img src="assets/img/fruit.jpg" alt="" /><div class="cl"><b>Petik buah segar</b><i>Otaru · Jun–Sep</i></div></div><div class="card" id="c-aqua" style="left:120px;top:680px"><img src="assets/img/aquarium.jpg" alt="" /><div class="cl"><b>Otaru Aquarium</b><i>Okt–Mei</i></div></div><div class="card" id="c-ninja" style="left:330px;top:676px"><img src="assets/img/date-jidai.jpg" alt="" /><div class="cl"><b>Sewa baju ninja</b><i>Date Jidai Village</i></div></div><div class="card" id="c-ningle" style="left:516px;top:676px"><img src="assets/img/ningle-terrace.jpg" alt="" /><div class="cl"><b>Ningle Terrace</b><i>Kabin fairytale</i></div></div><div class="card" id="c-kimono" style="left:516px;top:676px"><div class="art"><svg viewBox="0 0 360 210" width="360" height="210">
+  <rect width="360" height="210" fill="#FDE3E6"/>
+  <circle cx="60" cy="46" r="22" fill="#F9C6CD"/><circle cx="312" cy="150" r="30" fill="#F9C6CD"/>
+  <path d="M118 36h124l16 22 62 18-10 64-52-12-6 74H108l-6-74-52 12-10-64 62-18z" fill="#E52530" transform="translate(0 -10) scale(1 .9) translate(0 12)"/>
+  <path d="M150 36l30 66 30-66" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M164 36l16 36 16-36" fill="#E52530"/>
+  <rect x="124" y="104" width="112" height="30" rx="6" fill="#141414"/>
+  <rect x="156" y="98" width="48" height="42" rx="8" fill="#B3202F"/>
+  <path d="M90 62c8 20 22 34 36 42M270 62c-8 20-22 34-36 42" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+</svg></div><div class="cl"><b>Pakai kimono</b><i>Keliling Sapporo</i></div></div><div class="card" id="c-ramen" style="left:516px;top:676px"><div class="art"><svg viewBox="0 0 360 210" width="360" height="210">
+  <rect width="360" height="210" fill="#FFE9D2"/>
+  <circle cx="300" cy="46" r="26" fill="#FFD9A8"/>
+  <path d="M120 70c-10-22 14-26 4-48M172 66c-10-24 14-28 4-52M224 70c-10-22 14-26 4-48" stroke="#E9B98B" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M60 104h240c0 52-48 84-120 84S60 156 60 104z" fill="#E52530"/>
+  <path d="M60 104h240" stroke="#B3202F" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="180" cy="102" rx="104" ry="20" fill="#F7D17A"/>
+  <path d="M96 100c14-12 26 12 40 0s26 12 40 0 26 12 40 0 26 12 40 0" stroke="#fff3c9" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M214 98a24 18 0 0 1 48 0z" fill="#fff"/><circle cx="238" cy="96" r="8" fill="#F5A623"/>
+  <rect x="120" y="94" width="60" height="22" rx="9" fill="#8B4A3B"/>
+  <path d="M248 26l78 92M266 20l74 90" stroke="#141414" stroke-width="7" stroke-linecap="round"/>
+</svg></div><div class="cl"><b>Wagyu ramen</b><i>Malam di Sapporo</i></div></div>
+      <div id="stmt"><div>BUKAN SEKADAR</div><div><span>BERGAMBAR.</span></div></div>
+      <i class="sn" style="left:635px;top:368px;width:26px;height:26px"></i><i class="sn" style="left:803px;top:342px;width:14px;height:14px"></i><i class="sn" style="left:890px;top:467px;width:14px;height:14px"></i><i class="sn" style="left:657px;top:479px;width:14px;height:14px"></i><i class="sn" style="left:935px;top:459px;width:18px;height:18px"></i><i class="sn" style="left:489px;top:352px;width:26px;height:26px"></i><i class="sn" style="left:684px;top:347px;width:18px;height:18px"></i><i class="sn" style="left:516px;top:471px;width:26px;height:26px"></i><i class="sn" style="left:500px;top:541px;width:14px;height:14px"></i><i class="sn" style="left:955px;top:387px;width:14px;height:14px"></i><i class="sn" style="left:765px;top:479px;width:26px;height:26px"></i><i class="sn" style="left:495px;top:386px;width:14px;height:14px"></i><i class="sn" style="left:755px;top:549px;width:18px;height:18px"></i><i class="sn" style="left:618px;top:437px;width:18px;height:18px"></i><i class="sn" style="left:746px;top:360px;width:22px;height:22px"></i><i class="sn" style="left:756px;top:538px;width:18px;height:18px"></i>
+      <i class="pt" style="left:522px;top:478px;background:#FFB3CB"></i><i class="pt" style="left:660px;top:354px;background:#F28DB2"></i><i class="pt" style="left:758px;top:345px;background:#FFB3CB"></i><i class="pt" style="left:724px;top:504px;background:#E86A3D"></i><i class="pt" style="left:867px;top:410px;background:#E86A3D"></i><i class="pt" style="left:769px;top:446px;background:#F2994A"></i><i class="pt" style="left:623px;top:393px;background:#FFB3CB"></i><i class="pt" style="left:827px;top:529px;background:#FFB3CB"></i><i class="pt" style="left:511px;top:477px;background:#F2994A"></i><i class="pt" style="left:738px;top:456px;background:#F2994A"></i><i class="pt" style="left:843px;top:444px;background:#F2994A"></i><i class="pt" style="left:781px;top:348px;background:#F28DB2"></i><i class="pt" style="left:732px;top:437px;background:#FFB3CB"></i><i class="pt" style="left:857px;top:417px;background:#FFB3CB"></i><i class="pt" style="left:947px;top:455px;background:#E86A3D"></i><i class="pt" style="left:490px;top:501px;background:#F28DB2"></i>
+    </div>
+    <div id="endcard"><img id="logo" src="assets/img/logo.png" alt="Jet Kertas Travels Sdn Bhd" /></div>
+  </div>
+
+  <script>
+    const T0 = 2.9;
+    const A = (t) => +(t - T0).toFixed(3);
+    const tl = gsap.timeline({ paused: true });
+
+    /* ---- camera: whole Hokkaido -> the Sapporo / Otaru / Noboribetsu / Furano region ---- */
+    tl.fromTo("#world", { x: 270.7, y: 654.4, scale: 0.3 }, { x: 0, y: 0, scale: 1, duration: 1.1, ease: "power2.inOut" }, A(4.3));
+    tl.fromTo("#jr-title", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, A(3.45));
+    tl.to("#jr-title", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, A(4.3));
+
+    /* ---- helpers ---- */
+    const pinPop = (id, t) => tl.fromTo(id, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, t);
+    const pulse = (id, t) => tl.fromTo(id + "-pulse", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 3.4, duration: 0.8, ease: "power2.out" }, t);
+    const hot = (id, t0, t1) => {
+      tl.to(id + "-lab", { backgroundColor: "#E52530", color: "#ffffff", duration: 0.2, ease: "power2.out" }, t0);
+      tl.to(id + "-lab", { backgroundColor: "#ffffff", color: "#141414", duration: 0.25, ease: "power2.in" }, t1);
+    };
+    const chipIn = (id, t0, t1) => {
+      tl.fromTo(id, { opacity: 0, x: -44 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, t0);
+      tl.to(id, { opacity: 0, x: -24, duration: 0.25, ease: "power2.in" }, t1 - 0.25);
+    };
+    const cardIn = (id, t0, t1) => {
+      tl.fromTo(id, { opacity: 0, y: 34, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.3)" }, t0);
+      tl.to(id, { opacity: 0, y: -14, duration: 0.25, ease: "power2.in" }, t1 - 0.25);
+    };
+    const draw = (id, t0, d) => tl.to(id, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t0);
+
+    /* ---- plane arrives in Sapporo, the three day-trip routes grow out of it ---- */
+    tl.fromTo("#plane", { x: -170, y: 520, rotation: 14, opacity: 0 }, { x: 346, y: 642, rotation: 14, opacity: 1, duration: 0.8, ease: "power3.out" }, A(5.0));
+    pinPop("#p-sapporo", A(5.7));
+    draw("#rt-otaru", A(5.85), 0.5);  pinPop("#p-otaru", A(6.3));
+    draw("#rt-nobo", A(6.05), 0.6);   pinPop("#p-nobo", A(6.6));
+    draw("#rt-furano", A(6.25), 0.8); pinPop("#p-furano", A(7.0));
+
+    /* ---- "setiap musim berlainan vibe" ---- */
+    chipIn("#h-seasons", A(5.1), A(7.35));
+
+    /* ---- Winter: snow resort Furano ---- */
+    chipIn("#h-winter", A(7.45), A(10.1));
+    pulse("#p-furano", A(7.55)); hot("#p-furano", A(7.5), A(10.0));
+    document.querySelectorAll(".sn").forEach((el, i) => {
+      const t = A(7.45) + (i % 8) * 0.12;
+      tl.fromTo(el, { opacity: 0, y: -20 }, { opacity: 0.95, y: 40, duration: 0.3, ease: "power1.out" }, t);
+      tl.to(el, { y: 300 + (i % 4) * 40, x: (i % 2 ? 24 : -24), duration: 2.0, ease: "none" }, t + 0.3);
+      tl.to(el, { opacity: 0, duration: 0.3, ease: "power1.in" }, t + 2.0);
+    });
+
+    /* ---- Summer: Tomita ---- */
+    chipIn("#h-summer", A(10.2), A(12.65));
+    pinPop("#p-tomita", A(10.25)); pulse("#p-tomita", A(10.4));
+    cardIn("#c-tomita", A(10.4), A(12.7));
+
+    /* ---- Spring & Autumn: Furano + Biei ---- */
+    chipIn("#h-spring", A(12.75), A(15.98));
+    document.querySelectorAll(".pt").forEach((el, i) => {
+      const t = A(12.75) + (i % 8) * 0.2;
+      tl.fromTo(el, { opacity: 0, y: -20, rotation: 0 }, { opacity: 0.95, y: 30, rotation: 40, duration: 0.3, ease: "power1.out" }, t);
+      tl.to(el, { y: 280 + (i % 4) * 40, x: (i % 2 ? 40 : -40), rotation: 220, duration: 1.8, ease: "none" }, t + 0.3);
+      tl.to(el, { opacity: 0, duration: 0.3, ease: "power1.in" }, t + 1.8);
+    });
+    pulse("#p-furano", A(14.85)); hot("#p-furano", A(14.8), A(15.9));
+    draw("#rt-biei", A(15.3), 0.5); pinPop("#p-biei", A(15.55)); pulse("#p-biei", A(15.6));
+
+    /* ---- "bukan setakat bergambar" ---- */
+    tl.to("#world", { opacity: 0.22, duration: 0.35, ease: "power2.inOut" }, A(16.05));
+    tl.fromTo("#stmt", { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, A(16.1));
+    tl.to("#stmt", { opacity: 0, y: -20, filter: "blur(6px)", duration: 0.25, ease: "power2.in" }, A(17.55));
+    tl.to("#world", { opacity: 1, duration: 0.35, ease: "power2.inOut" }, A(17.6));
+
+    /* ---- experiences, one per spoken line ---- */
+    pulse("#p-otaru", A(17.95)); hot("#p-otaru", A(17.9), A(21.65));
+    cardIn("#c-fruit", A(17.95), A(19.9));
+    cardIn("#c-aqua", A(20.0), A(21.7));
+    pulse("#p-nobo", A(21.8)); hot("#p-nobo", A(21.75), A(24.1));
+    cardIn("#c-ninja", A(21.8), A(24.15));
+    pulse("#p-furano", A(24.3)); hot("#p-furano", A(24.25), A(25.85));
+    cardIn("#c-ningle", A(24.3), A(25.9));
+    pulse("#p-sapporo", A(25.95)); hot("#p-sapporo", A(25.9), A(30.4));
+    cardIn("#c-kimono", A(25.95), A(27.9));
+    cardIn("#c-ramen", A(28.05), A(30.5));
+
+    /* ---- recap: the whole trip as numbered stops ---- */
+    ["#p-otaru-day", "#p-nobo-day", "#p-furano-day", "#p-sapporo-day"].forEach((id, i) => {
+      tl.fromTo(id, { opacity: 0, y: 8, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, A(30.7 + i * 0.3));
+    });
+    chipIn("#h-days", A(31.5), A(33.25));
+    chipIn("#h-group", A(33.15), A(35.3));
+
+    /* ---- end card: iris from the presenter bubble, logo lands ---- */
+    tl.fromTo("#endcard", { clipPath: "circle(0px at 770px 1125px)" }, { clipPath: "circle(2300px at 770px 1125px)", duration: 0.8, ease: "power2.inOut" }, A(35.3));
+    tl.fromTo("#logo", { opacity: 0, scale: 0.9, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.6, ease: "power3.out" }, A(35.6));
+
+    window.__timelines["journey"] = tl;
+  </script>
+</template>

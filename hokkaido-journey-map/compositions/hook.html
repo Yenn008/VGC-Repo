@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; }
+    #hook-scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 640px;
+      background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.35) 55%, rgba(0,0,0,0) 100%); }
+    #hook-wrap { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; }
+    #hook-l1 { position: absolute; left: 0; top: 306px; width: 1080px; text-align: center;
+      font: 900 96px/1 "Montserrat", sans-serif; color: #fff; letter-spacing: 2px;
+      text-shadow: 0 6px 24px rgba(0,0,0,.55); }
+    #hook-l2 { position: absolute; left: 0; top: 420px; width: 1080px; text-align: center; }
+    #hook-pill { display: inline-block; padding: 8px 26px 10px; border-radius: 16px; background: #E52530;
+      font: 800 62px/1.1 "Montserrat", sans-serif; color: #fff; letter-spacing: 1px;
+      box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-wrap">
+      <div id="hook-scrim"></div>
+      <div id="hook-l1">HOKKAIDO…</div>
+      <div id="hook-l2"><span id="hook-pill">BILA NAK SAMPAI?</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // both lines are already on screen at frame 0 (it is the thumbnail); they only leave
+    tl.fromTo("#hook-wrap", { opacity: 1, y: 0, filter: "blur(0px)" },
+      { opacity: 0, y: -36, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 2.55);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
